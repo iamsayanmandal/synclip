@@ -2,6 +2,12 @@
 
 SynClip is a high-performance, real-time clipboard synchronization utility engineered for seamless text sharing across desktop and mobile devices.
 
+## Live Deployments
+
+Access the live application directly:
+- **Primary Domain**: [https://synclip.sayanmandal.in](https://synclip.sayanmandal.in)
+- **Firebase Mirror**: [https://synclipboard.web.app](https://synclipboard.web.app)
+
 ## Overview
 
 SynClip provides instant, encrypted-in-transit synchronization between connected clients through temporary 4-digit room codes. Built with React 19 and Firebase Realtime Database, it ensures low latency, instant session reconnection, and automatic resource expiration.

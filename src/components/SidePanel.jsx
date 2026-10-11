@@ -1,6 +1,6 @@
 import { toast } from './Toast.jsx';
 
-const APP_URL = 'https://synclipboard.web.app';
+const APP_URL = typeof window !== 'undefined' && window.location.origin ? window.location.origin : 'https://synclip.sayanmandal.in';
 
 function RoomInfo({ roomCode, onLeave }) {
   const url   = `${APP_URL}/?room=${roomCode}`;

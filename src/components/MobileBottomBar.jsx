@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { toast } from './Toast.jsx';
 
-const APP_URL = 'https://synclipboard.web.app';
+const APP_URL = typeof window !== 'undefined' && window.location.origin ? window.location.origin : 'https://synclip.sayanmandal.in';
 
 export function MobileBottomBar({ roomCode, clipPermission, clipSyncEnabled, onClipRequest, onClipToggle, onLeave }) {
   const [open, setOpen] = useState(false);

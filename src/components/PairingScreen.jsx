@@ -3,7 +3,7 @@ import { usePairing } from '../hooks/usePairing.js';
 import { toast } from './Toast.jsx';
 import './PairingScreen.css';
 
-const APP_URL = 'https://synclipboard.web.app';
+const APP_URL = typeof window !== 'undefined' && window.location.origin ? window.location.origin : 'https://synclip.sayanmandal.in';
 
 export function PairingScreen({ onPaired }) {
   const { createRoom, joinRoom, cacheRoom } = usePairing();
