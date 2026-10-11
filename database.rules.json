@@ -1,0 +1,39 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "rooms": {
+      "$roomCode": {
+
+        "meta": {
+          ".read": true,
+          ".write": "!data.exists() && newData.hasChildren(['active','createdAt']) && newData.child('active').val() === true && newData.child('createdAt').isNumber() && newData.child('createdAt').val() <= now"
+        },
+
+        "latest": {
+          ".read": "root.child('rooms').child($roomCode).child('meta').child('active').val() === true",
+          ".write": "root.child('rooms').child($roomCode).child('meta').child('active').val() === true",
+          ".validate": "newData.hasChildren(['text','dev','ts']) && newData.child('text').isString() && newData.child('text').val().length <= 50000 && newData.child('dev').isString() && newData.child('dev').val().length >= 3 && newData.child('dev').val().length <= 20 && newData.child('ts').isNumber()"
+        },
+
+        "history": {
+          ".read": "root.child('rooms').child($roomCode).child('meta').child('active').val() === true",
+          ".write": "root.child('rooms').child($roomCode).child('meta').child('active').val() === true",
+          "$entry": {
+            ".validate": "!newData.exists() || (newData.hasChildren(['text','dev','ts']) && newData.child('text').isString() && newData.child('text').val().length <= 50000 && newData.child('dev').isString() && newData.child('ts').isNumber())"
+          }
+        },
+
+        "devices": {
+          "$deviceId": {
+            ".read": "root.child('rooms').child($roomCode).child('meta').child('active').val() === true",
+            ".write": "root.child('rooms').child($roomCode).child('meta').child('active').val() === true",
+            ".validate": "!newData.exists() || (newData.hasChildren(['id','platform','lastSeen']) && newData.child('platform').isString() && newData.child('lastSeen').isNumber())"
+          }
+        }
+
+      }
+    }
+  }
+}
